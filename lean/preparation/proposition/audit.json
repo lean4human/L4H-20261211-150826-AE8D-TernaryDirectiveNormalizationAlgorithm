@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each word map fixes the empty word. Its restriction to an input using fewer than three letters still comes from an involution of the full ternary alphabet.",
+      "clause": "ternary-antimorphisms",
+      "conclusion": "The admissible maps are the identity for reversal and the three transpositions, each fixing its designated third letter.",
+      "definitions": "An involutory antimorphism restricts to an involutive permutation of letters. Applying that permutation to each letter and reversing gives its action on finite words.",
+      "dependencies": "The target uses Fin, List.map, List.reverse and Function.Involutive from the Mathlib environment.",
+      "hypotheses": "The alphabet is fixed to the three elements of Fin 3. A square-equals-identity letter map is a bijection and its cycles have length at most two.",
+      "nonvacuity": "The identity and all three transpositions exist on Fin 3, and repeating the identity gives a legal infinite sequence of maps.",
+      "quantifiers": "The involution condition applies to the letter map at every input and output index. Normalization also ranges over all involutive maps on the same alphabet.",
+      "scope_and_credit": "Florian and Dvořáková list the maps in Section Two, printed page three of the original preprint. The later paper gives the same list in subsection One of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix has empty closure. A prefix already fixed by the map is its own shortest fixed extension.",
+      "clause": "shortest-closure",
+      "conclusion": "The selected word is a shortest fixed extension. At any candidate length the prescribed prefix and its reflected suffix determine the entire shortest extension, whose length is at most twice the prefix length.",
+      "definitions": "Closure uses prefix containment, a fixed-word equality and least length among all fixed extensions.",
+      "dependencies": "The clause uses list prefix, length and equality. The later answer's Remark Six describes computation by the longest fixed suffix.",
+      "hypotheses": "The directive map is involutive on letters and therefore induces an involutory antimorphism on finite words.",
+      "nonvacuity": "Concatenating any finite word with its image gives a fixed extension, so the comparison set is inhabited.",
+      "quantifiers": "The comparison ranges over every finite word extending the prescribed prefix and fixed by the current map.",
+      "scope_and_credit": "The original preprint defines pseudopalindromic closure in Section Two on page three. Definition Five of the later answer is the same closure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive directive index is one and stage zero is empty. The data stored at directive index zero never affects the construction.",
+      "clause": "generating-stages",
+      "conclusion": "Every step adds at least one letter by prefix containment. The stages are nested and of unbounded length, so the prefix equalities specify their unique infinite limit.",
+      "definitions": "The list of the first given number of letters of the infinite word represents its finite prefix. Each construction stage is such a prefix.",
+      "dependencies": "The recurrence depends on the shortest closure relation, list append and finite prefix enumeration using List.ofFn.",
+      "hypotheses": "The first stage is empty. Each successor stage is a shortest fixed extension of the preceding stage with its next directive letter appended.",
+      "nonvacuity": "For example, repeating one letter with reversal yields its successive constant prefixes and witnesses that the generation hypotheses are inhabited.",
+      "quantifiers": "Every natural stage index is included. The successor index selects both the appended letter and the current antimorphism.",
+      "scope_and_credit": "Definition One of the 2015 preprint on page four and Definition Seven of the 2018 answer on page four give this recurrence and the empty base stage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix occurs at stage zero. A prefix fixed by several maps still requires only one occurrence as a stage.",
+      "clause": "all-fixed-prefixes",
+      "conclusion": "All pseudopalindromic prefixes occur as stages. Any nonempty generated stage is itself fixed by the antimorphism used at that step.",
+      "definitions": "A fixed prefix means a pseudopalindromic prefix of the shared infinite word. The list indexed by its length determines that prefix uniquely.",
+      "dependencies": "The clause depends on wordPrefix and the involutory word map. It applies both to ordinary reversal and to exchange antimorphisms.",
+      "hypotheses": "The witnessing map is an involution of the ternary alphabet and its induced antimorphism fixes the prefix.",
+      "nonvacuity": "The input stages supply arbitrarily long fixed prefixes by construction, and the empty prefix always qualifies.",
+      "quantifiers": "Every finite prefix length is checked. Being fixed by at least one involutory antimorphism is sufficient, and a construction stage is then required to equal the prefix.",
+      "scope_and_credit": "Section Three subsection Three of the 2015 preprint extends binary normalization to the ternary case. Definition Nine on page five of the answer states this coverage explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty input prefix is encoded by the empty list. Codes with an invalid letter or an invalid table are outside the valid-directive promise.",
+      "clause": "directive-encoding",
+      "conclusion": "The valid code determines the letter and every image on the alphabet, which in turn defines the word antimorphism by mapping and reversal.",
+      "definitions": "The code pairs the natural value of the directive letter with the natural values of the three images, in increasing alphabet order.",
+      "dependencies": "The representation uses Nat values and List.ofFn over Fin 3, with standard encodings of natural numbers, lists and products.",
+      "hypotheses": "Valid input codes arise from Fin 3 letters and involutive letter maps. The query is defined on codes of the full natural-number product type.",
+      "nonvacuity": "The finite alphabet and the four maps give twelve distinct legal codes, which can be freely assembled into input prefixes.",
+      "quantifiers": "Each input and output entry is encoded using the same ordered table of all three letter images.",
+      "scope_and_credit": "Both papers identify antimorphisms by their letter images. The numeric table layout is the portal's finite encoding of the same information.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Constant inputs and two-letter limits remain in the ternary domain. The output may choose among equivalent maps on an initial one-letter segment.",
+      "clause": "uniform-same-word-normalizer",
+      "conclusion": "The proposition asks positively for a uniform effective normalized output preserving the generated word. The finite-prefix return condition specifies its link to the query.",
+      "definitions": "The same infinite word appears in both generation conditions. Its output stages must satisfy the universal fixed-prefix coverage condition.",
+      "dependencies": "The result uses computability of a total function on encoded finite data, along with the generation and normalization relations in the target.",
+      "hypotheses": "The input has involutive maps and obeys the generation recurrence. There is no hypothesis that each of the three letters occurs.",
+      "nonvacuity": "Constant words supply admissible inputs. For every admissible input, its unbounded construction stages make arbitrarily many fixed prefixes available for normalization.",
+      "quantifiers": "One computable query is chosen before all input directives and their generated words. For each valid input, one output directive and its stages serve all output indices.",
+      "scope_and_credit": "Florian and Dvořáková ask for the ternary algorithm in Section Six of the 2015 preprint. Florian, Veselá and Dvořáková give the affirmative algorithm in subsection Five of Section Three of the 2018 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The probe sequence starts with the empty input. A first result is permitted at length zero. Input or output index zero is outside the directive observations.",
+      "clause": "finite-prefix-return",
+      "conclusion": "The first returned code equals the designated output pair, and a finite successful probe exists for each index. The language poses a type of algorithm with this productivity condition.",
+      "definitions": "The probe at length k encloses exactly the first k synchronized input pairs and the requested positive output index.",
+      "dependencies": "The published finite procedure computes closures and tests fixed prefixes. The existence of a normalizing directive gives an admissible closure map between adjacent normalized stages, which can be checked among the four maps.",
+      "hypotheses": "The query receives only an encoded finite prefix and the index. The output directive was chosen for the input before these per-index obligations.",
+      "nonvacuity": "Each read can use bounded work on finite words. After enough input stages, their strict growth gives enough pseudopalindromic prefixes to determine the requested neighboring stages.",
+      "quantifiers": "For every valid input and positive output index, a finite prefix length is witnessed. Every strictly shorter query at that same index returns no pair.",
+      "scope_and_credit": "The finite-prefix query is a formal presentation of the original effective procedure. The answer describes increasing normalized prefixes on page thirty-five and finite closure and prefix computations on page thirty-eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7de5ecef7dd560f6f77b1323e8020db211121fb83f96f3db0afd2520d11f417",
+  "repository": "lean4human/L4H-20261211-150826-AE8D-TernaryDirectiveNormalizationAlgorithm",
+  "reviewer_operation": "site-review-srZMaGtDlf2B2ABXTWT7ZJ4mqlikNm0jCW9w9M2Yc1c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete ternary algorithm question in the first arXiv version against the frozen manuscript and target. The review covers the ternary alphabet and exactly four involutory antimorphisms, shortest fixed-word closure, nested stages from the empty word, normalization by coverage of every pseudopalindromic prefix, preservation of the same generated word, and one computable procedure returning each output pair after a finite input prefix. The 2018 written solution covers this ternary question. The arbitrary-alphabet extension and the eventual normalization of an unchanged alternating directive have their own original locators and distinct portal records.",
+  "source_digest": "8e4d9849635bbc6c9c12d1cb5cfa56bb652cdd85e96c288cc28229eda95be12f",
+  "target_id": "proposition"
+}
