@@ -24,6 +24,30 @@
           "value": "有效归一化把无限词的所有伪回文前缀纳入构造阶段，同时保持生成词。本题要求在三元字母表的四种对合反同态下给出这样的算法。"
         }
       },
+      "review": {
+        "boundary_cases": "Stage zero is the empty word. The query starts with the empty input prefix. Words using one or two letters are included and the constant case also has an explicit example in the written answer.",
+        "correspondence": {
+          "conclusion": "One computable query must output, at every positive index after a finite input prefix, the designated pair of a normalized directive generating the same infinite word.",
+          "correspondence": "The alphabet Fin 3 and reversed letter-map action implement the four antimorphisms. The shared word in the two generation relations expresses word preservation, and first successful finite probes express productive access to the output.",
+          "definitions": "Section Two and Section Three define the four ternary involutory antimorphisms, shortest pseudopalindromic closure, generation from the empty word, and normalization by coverage of fixed prefixes.",
+          "hypotheses": "Any infinite ternary letter directive and involutory antimorphism directive are admissible. The supplied stages and infinite word obey the closure recurrence and prefix relations.",
+          "reviewer": "site-review-srZMaGtDlf2B2ABXTWT7ZJ4mqlikNm0jCW9w9M2Yc1c",
+          "scope": "This is the explicit ternary subquestion from the original preprint. The same paragraph also asks for a wider algorithm over arbitrary alphabets. The alternating-directive question on page eight and the periodicity conjecture on page twenty have distinct conclusions.",
+          "source_statement": "The last part of the opening paragraph of Section Six on page twenty of the 2015 preprint explicitly requests an algorithm producing the normalized directive from a given ternary directive."
+        },
+        "dependencies": "The Lean file imports Mathlib and defines its own relations and encoding. The paper supplies a written affirmative result. The cited Trureturing existence theorem supplies a related formal result about generating a normalized directive.",
+        "domains": "The alphabet is Fin 3, finite words are lists, and infinite words are natural-number indexed letter streams. Positive directive indices are used in generation and in the query.",
+        "evidence": {
+          "audit_sha256": "0929eb8a9e3bf53f13430a841670888b78b616079c978d1311298f895e0c1a02",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7de5ecef7dd560f6f77b1323e8020db211121fb83f96f3db0afd2520d11f417"
+        },
+        "nonvacuity": "Any finite word has a fixed extension obtained by concatenating it with its image. A constant-letter directive with reversal gives valid stages at every index and witnesses admissibility.",
+        "preparer": "site-publication-6695874fee4a0ddbbfe824d8547c4ba1d59b5c20",
+        "reviewer": "site-review-srZMaGtDlf2B2ABXTWT7ZJ4mqlikNm0jCW9w9M2Yc1c",
+        "source_sha256": "8e4d9849635bbc6c9c12d1cb5cfa56bb652cdd85e96c288cc28229eda95be12f",
+        "target_digest": "0814f0dee3c2bd0c5d201dea84e228d53dd813845b3eee7890982e2523e72f80"
+      },
       "source": {
         "authors": [
           "Josef Florian",
@@ -35,7 +59,7 @@
         "revision": "6695874fee4a0ddbbfe824d8547c4ba1d59b5c20",
         "sha256": "8e4d9849635bbc6c9c12d1cb5cfa56bb652cdd85e96c288cc28229eda95be12f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0814f0dee3c2bd0c5d201dea84e228d53dd813845b3eee7890982e2523e72f80"
     }
   }
